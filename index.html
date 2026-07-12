@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Fintek Everyday | Finance Meets Technology</title>
+
+  <meta name="description"
+        content="Fintek Everyday makes finance, technology, AI, payments and the future of money simple and interesting.">
+
+  <style>
+    /* =========================
+       BASIC SETTINGS
+    ========================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #050816;
+      color: white;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       NAVIGATION
+    ========================== */
+
+    nav {
+      width: 100%;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+
+      background: rgba(5, 8, 22, 0.85);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #00e6a8;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00e6a8;
+    }
+
+    /* =========================
+       HERO SECTION
+    ========================== */
+
+    .hero {
+      min-height: 100vh;
+      padding: 140px 8% 80px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      position: relative;
+
+      background:
+        radial-gradient(circle at 20% 20%,
+        rgba(0, 230, 168, 0.18),
+        transparent 30%),
+
+        radial-gradient(circle at 80% 70%,
+        rgba(59, 130, 246, 0.18),
+        transparent 30%),
+
+        #050816;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-block;
+
+      padding: 8px 18px;
+      margin-bottom: 25px;
+
+      background: rgba(0, 230, 168, 0.1);
+      border: 1px solid rgba(0, 230, 168, 0.3);
+
+      border-radius: 50px;
+
+      color: #5eeac5;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(50px, 8vw, 95px);
+      line-height: 1;
+      letter-spacing: -4px;
+      margin-bottom: 25px;
+    }
+
+    .gradient-text {
+      background:
+        linear-gradient(
+          90deg,
+          #00e6a8,
+          #3b82f6,
+          #8b5cf6
+        );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+
+      font-size: 20px;
+      color: #94a3b8;
+    }
+
+    /* =========================
+       BUTTONS
+    ========================== */
+
+    .buttons {
+      margin-top: 35px;
+
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 25px;
+
+      border-radius: 12px;
+
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .youtube {
+      background: #ff0033;
+      box-shadow: 0 10px 30px rgba(255, 0, 51, 0.25);
+    }
+
+    .instagram {
+      background:
+        linear-gradient(
+          45deg,
+          #f9ce34,
+          #ee2a7b,
+          #6228d7
+        );
+
+      box-shadow: 0 10px 30px rgba(238, 42, 123, 0.2);
+    }
+
+    /* =========================
+       SECTIONS
+    ========================== */
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 60px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(35px, 5vw, 55px);
+      letter-spacing: -2px;
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: #94a3b8;
+      font-size: 18px;
+    }
+
+    /* =========================
+       TOPIC CARDS
+    ========================== */
+
+    .topics {
+      background: #080d1c;
+    }
+
+    .cards {
+      display: grid;
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+      gap: 20px;
+    }
+
+    .card {
+      padding: 35px;
+
+      background:
+        linear-gradient(
+          145deg,
+          #11182b,
+          #0b1020
+        );
+
+      border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+      border-radius: 20px;
+
+      transition: 0.35s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+
+      border-color:
+        rgba(0, 230, 168, 0.5);
+
+      box-shadow:
+        0 20px 50px
+        rgba(0, 0, 0, 0.3);
+    }
+
+    .icon {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #94a3b8;
+    }
+
+    /* =========================
+       FEATURE SECTION
+    ========================== */
+
+    .feature {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, 1fr);
+
+      gap: 60px;
+      align-items: center;
+    }
+
+    .feature-text h2 {
+      font-size: clamp(40px, 5vw, 65px);
+      line-height: 1.1;
+      letter-spacing: -3px;
+      margin-bottom: 25px;
+    }
+
+    .feature-text p {
+      color: #94a3b8;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .feature-box {
+      padding: 50px;
+
+      border-radius: 30px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(0, 230, 168, 0.15),
+          rgba(59, 130, 246, 0.15)
+        );
+
+      border:
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+      text-align: center;
+    }
+
+    .feature-box .big-icon {
+      font-size: 100px;
+    }
+
+    /* =========================
+       SOCIAL SECTION
+    ========================== */
+
+    .social {
+      text-align: center;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(139, 92, 246, 0.15),
+          transparent 50%
+        );
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer {
+      padding: 40px 20px;
+
+      text-align: center;
+
+      background: #03050c;
+
+      border-top:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+      color: #64748b;
+    }
+
+    footer strong {
+      color: #00e6a8;
+    }
+
+    /* =========================
+       MOBILE DESIGN
+    ========================== */
+
+    @media (max-width: 800px) {
+
+      nav {
+        padding: 18px 5%;
+      }
+
+      .nav-links a {
+        display: none;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      section {
+        padding: 75px 6%;
+      }
+
+      .feature {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-box {
+        padding: 35px;
+      }
+
+      .feature-box .big-icon {
+        font-size: 75px;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =====================
+       NAVIGATION
+  ====================== -->
+
+  <nav>
+
+    <div class="logo">
+      Fintek<span>Everyday</span>
+    </div>
+
+    <div class="nav-links">
+
+      <a href="#home">
+        Home
+      </a>
+
+      <a href="#topics">
+        Explore
+      </a>
+
+      <a href="#about">
+        About
+      </a>
+
+      <a
+        href="https://www.youtube.com/@Fintekeveryday"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        YouTube
+      </a>
+
+    </div>
+
+  </nav>
+
+
+
+  <!-- =====================
+       HERO
+  ====================== -->
+
+  <section
+    class="hero"
+    id="home"
+  >
+
+    <div class="hero-content">
+
+      <div class="badge">
+        ⚡ FINANCE × TECHNOLOGY
+      </div>
+
+
+      <h1>
+
+        The Future of Money
+
+        <br>
+
+        <span class="gradient-text">
+          Explained Simply.
+        </span>
+
+      </h1>
+
+
+      <p>
+
+        Discover fintech, digital payments,
+        AI, investing and the technology
+        transforming how the world uses money.
+
+      </p>
+
+
+      <div class="buttons">
+
+
+        <a
+          class="btn youtube"
+
+          href=
+          "https://www.youtube.com/@Fintekeveryday"
+
+          target="_blank"
+
+          rel=
+          "noopener noreferrer"
+        >
+
+          ▶ Watch on YouTube
+
+        </a>
+
+
+        <a
+          class="btn instagram"
+
+          href=
+          "https://www.instagram.com/fintekeveryday?igsh=MTN0cHo0bnE2YjhkcQ=="
+
+          target="_blank"
+
+          rel=
+          "noopener noreferrer"
+        >
+
+          ◎ Follow on Instagram
+
+        </a>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =====================
+       TOPICS
+  ====================== -->
+
+  <section
+    class="topics"
+    id="topics"
+  >
+
+
+    <div class="section-heading">
+
+      <h2>
+        Explore the World of Fintech
+      </h2>
+
+      <p>
+        Technology is changing money faster
+        than ever. Understand what's happening
+        and why it matters.
+      </p>
+
+    </div>
+
+
+
+    <div class="cards">
+
+
+      <div class="card">
+
+        <div class="icon">
+          💳
+        </div>
+
+        <h3>
+          Digital Payments
+        </h3>
+
+        <p>
+          Explore UPI, QR payments,
+          digital wallets and the technology
+          behind modern transactions.
+        </p>
+
+      </div>
+
+
+
+      <div class="card">
+
+        <div class="icon">
+          🏦
+        </div>
+
+        <h3>
+          Digital Banking
+        </h3>
+
+        <p>
+          Discover how technology is
+          transforming banks and
+          financial services.
+        </p>
+
+      </div>
+
+
+
+      <div class="card">
+
+        <div class="icon">
+          📈
+        </div>
+
+        <h3>
+          Investing
+        </h3>
+
+        <p>
+          Understand markets,
+          investing platforms and
+          the technology behind them.
+        </p>
+
+      </div>
+
+
+
+      <div class="card">
+
+        <div class="icon">
+          🤖
+        </div>
+
+        <h3>
+          AI in Finance
+        </h3>
+
+        <p>
+          See how artificial intelligence
+          is changing banking,
+          investing and payments.
+        </p>
+
+      </div>
+
+
+
+      <div class="card">
+
+        <div class="icon">
+          🔐
+        </div>
+
+        <h3>
+          Digital Security
+        </h3>
+
+        <p>
+          Learn how financial technology
+          protects money, accounts
+          and digital transactions.
+        </p>
+
+      </div>
+
+
+
+      <div class="card">
+
+        <div class="icon">
+          🚀
+        </div>
+
+        <h3>
+          Future of Money
+        </h3>
+
+        <p>
+          Explore the innovations
+          shaping the next generation
+          of finance.
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =====================
+       ABOUT
+  ====================== -->
+
+  <section
+    class="feature"
+    id="about"
+  >
+
+
+    <div class="feature-text">
+
+
+      <h2>
+
+        Finance doesn't
+        have to be
+
+        <span class="gradient-text">
+          complicated.
+        </span>
+
+      </h2>
+
+
+      <p>
+
+        Fintek Everyday breaks down
+        the world of finance and technology
+        into simple, interesting ideas.
+
+      </p>
+
+
+      <p>
+
+        No confusing jargon.
+        No boring explanations.
+        Just fintech made easier
+        to understand.
+
+      </p>
+
+
+      <div class="buttons"
+           style="justify-content: flex-start;">
+
+
+        <a
+          class="btn youtube"
+
+          href=
+          "https://www.youtube.com/@Fintekeveryday"
+
+          target="_blank"
+
+          rel=
+          "noopener noreferrer"
+        >
+
+          Explore Our Videos
+
+        </a>
+
+
+      </div>
+
+    </div>
+
+
+
+    <div class="feature-box">
+
+      <div class="big-icon">
+        💡
+      </div>
+
+      <h2>
+        Learn Something New
+      </h2>
+
+      <p>
+        One fintech idea at a time.
+      </p>
+
+    </div>
+
+
+  </section>
+
+
+
+  <!-- =====================
+       SOCIAL
+  ====================== -->
+
+  <section class="social">
+
+
+    <div class="section-heading">
+
+      <h2>
+        Stay Curious.
+        Stay Connected.
+      </h2>
+
+      <p>
+        Follow Fintek Everyday for
+        videos, insights and simple
+        explanations about the
+        future of finance.
+      </p>
+
+    </div>
+
+
+
+    <div class="buttons">
+
+
+      <a
+        class="btn youtube"
+
+        href=
+        "https://www.youtube.com/@Fintekeveryday"
+
+        target="_blank"
+
+        rel=
+        "noopener noreferrer"
+      >
+
+        ▶ YouTube
+
+      </a>
+
+
+
+      <a
+        class="btn instagram"
+
+        href=
+        "https://www.instagram.com/fintekeveryday?igsh=MTN0cHo0bnE2YjhkcQ=="
+
+        target="_blank"
+
+        rel=
+        "noopener noreferrer"
+      >
+
+        ◎ Instagram
+
+      </a>
+
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =====================
+       FOOTER
+  ====================== -->
+
+  <footer>
+
+    <p>
+
+      © 2026
+
+      <strong>
+        Fintek Everyday
+      </strong>
+
+    </p>
+
+    <p>
+
+      Finance × Technology × Future
+
+    </p>
+
+  </footer>
+
+
+</body>
+
+</html>
